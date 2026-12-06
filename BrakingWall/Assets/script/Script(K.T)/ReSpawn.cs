@@ -22,6 +22,7 @@ public class ReSpawn : MonoBehaviour
     private void Start()
     {
         BrakPl = this.transform.GetChild(0).gameObject.GetComponent<BrakingPlayer>();
+        Debug.Log(BrakPl);
         SpawnChek();
         //    this.transform.SetParent(PlayerPrefab.transform);
         Debug.Log(this.transform.GetChild(0));
@@ -29,21 +30,21 @@ public class ReSpawn : MonoBehaviour
         NewChild = this.transform.GetChild(0).gameObject;
         if (SurvivPlayer == null)   //変数のチェック
         {
-            Debug.Log("Playerいないよ");
+            //Debug.Log("Playerいないよ");
             if (this.transform.GetChild(0).gameObject != null)
             {
-                Debug.Log("子供ができたよ");
+                //Debug.Log("子供ができたよ");
                 SurvivPlayer = this.transform.GetChild(0).gameObject;
                 Debug.Log(SurvivPlayer);
             }
             else
             {
-                Debug.Log("子供うんでないお");
+                //Debug.Log("子供うんでないお");
                 SpawnPlayer();
             }
 
         }
-        else Debug.Log("子供がいるよ");
+        //else Debug.Log("子供がいるよ");
             //Instantiate(PlayerPrefab, SpawnPoiont, Quaternion.Euler(0f, 0f, 0f));
     }
     private void Update()
@@ -60,6 +61,11 @@ public class ReSpawn : MonoBehaviour
         {
             //SpawnChek();
             SpawnPlayer();
+        }
+
+        if(BrakPl == null)
+        {
+            BrakPl = this.transform.GetChild(0).gameObject.GetComponent<BrakingPlayer>();
         }
     }
 
@@ -85,6 +91,8 @@ public class ReSpawn : MonoBehaviour
             //pSawn = new Vector3(SposX, SposY, SposZ);
         }
         Debug.Log(BrakPl.PlayerSpawPos);
+        if (BrakPl == null) BrakPl = this.transform.GetChild(0).gameObject.GetComponent<BrakingPlayer>();   //nullなら再読み込み
+        Debug.Log($"after::{BrakPl.PlayerSpawPos}");
         //Transform pSawn = ChekPoint.TraPoint;
         NewChild = Instantiate(PlayerPrefab , this.transform , true);   //子供としてプレイヤーを生む
         if (SurvivPlayer != null) Destroy(SurvivPlayer);            //プレイヤーがいるなら古いほうを消す

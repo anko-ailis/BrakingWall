@@ -28,6 +28,14 @@ public class boomEnemyAI : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        if (toHold == null)
+        {
+            GameObject[] enemies = GameObject.FindGameObjectsWithTag("Player"); //プレイヤーtag持ちを集める
+            foreach (GameObject playerObject in enemies)      //集めたプレイヤーを探索する
+            {
+                toHold = playerObject.gameObject.GetComponent<ToHold>();
+            }
+        }
         textMesh.text = destroyCountoTime.ToString();
         hitWall = false;
     }

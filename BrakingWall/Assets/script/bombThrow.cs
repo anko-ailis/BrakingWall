@@ -58,8 +58,10 @@ public class BombThrow : MonoBehaviour
         //”š’e‚ª•Ç‚É“–‚½‚Á‚½‚ç
         if (moving )
         {
-            //”š’e‚ðŽ~‚ß‚é
-            BomAI.SelfDestruct();
+            if ( !collision.gameObject.transform.CompareTag("Player"))
+            {   //”š’e‚ðŽ~‚ß‚é
+                BomAI.SelfDestruct();
+            }    
         }
     }
 }

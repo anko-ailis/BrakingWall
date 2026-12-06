@@ -2,12 +2,14 @@
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UIElements;
+using static UnityEngine.UI.Image;
 
-public class ToHold : MonoBehaviour
+public class ToHold : MonoBehaviour //わかりやすいい変数名に変えておきました( ^-^井)
 {
-    [SerializeField] SliderExample se;//SliderExampleクラス
-    [SerializeField] UIChange ui; //UIChangeクラス
-    [SerializeField] PlayerRotation pR;//PlayerRotationクラス
+    [SerializeField] SliderExample sliderExample;//SliderExampleクラス
+    [SerializeField] UIChange uIChange; //UIChangeクラス
+    [SerializeField] PlayerRotation playerRotation;//PlayerRotationクラス
     private boomEnemyAI boomEnemyAI;//boomEnemyAIクラス
     private BombThrow bombT;//BombThrowクラス
     private CircleCollider2D bombCollider;//爆弾のBoxCollider2D
@@ -35,7 +37,7 @@ public class ToHold : MonoBehaviour
             {
                 //掴んでいない状態にする
                 hold = false;
-                ui.ChangeImage2();
+                uIChange.ChangeImage2();
             }
 
         }
@@ -49,6 +51,7 @@ public class ToHold : MonoBehaviour
         {
             //Rayを飛ばす
             hit = Physics2D.Raycast(rayPoint.position, transform.right, rayDistance);
+            Debug.DrawRay(rayPoint.position, transform.forward.normalized * 10, Color.red);
             //Rayが当たって当たったオブジェクトのタグが爆弾だった時
             if (hit.collider != null && hit.collider.tag == "Color_Blue" || hit.collider != null && hit.collider.tag == "Color_Green" || hit.collider != null && hit.collider.tag == "Color_Red")
             {
@@ -56,7 +59,7 @@ public class ToHold : MonoBehaviour
                 //掴んでいない時
                 if (hold == false)
                 {
-                    thereissutamina = se.IsStaminaAvailable();
+                    thereissutamina = sliderExample.IsStaminaAvailable();
                     if (thereissutamina == true)
                     {
                         Debug.Log("スタミナが足りるよん");
@@ -69,10 +72,10 @@ public class ToHold : MonoBehaviour
                         boomEnemyAI = bomb.GetComponent<boomEnemyAI>();
                         //掴んでいる状態にする
                         hold = true;
-                        ui.ChangeImage1();
-                        pR.Holdbombhandover(hold);//掴んでいるかPlayerRotationクラスに教える（掴んでる）
+                        uIChange.ChangeImage1();
+                        playerRotation.Holdbombhandover(hold);//掴んでいるかPlayerRotationクラスに教える（掴んでる）
                         boomEnemyAI.Holdbombhandover(hold);//掴んでいるかboomEnemyAIクラスに教える（掴んでる）
-                        pR.Holdbombnamehandover(bomb);//掴んでいる爆弾の名前をPlayerRotationクラスに渡す
+                        playerRotation.Holdbombnamehandover(bomb);//掴んでいる爆弾の名前をPlayerRotationクラスに渡す
                         boomEnemyAI.Holdbombnamehandover(bomb);//掴んでいる爆弾の名前をboomEnemyAIクラスに渡す
 
                     }
@@ -97,9 +100,9 @@ public class ToHold : MonoBehaviour
                     bombT.Throw();
                     //掴んでいる状態を解除
                     hold = false;
-                    pR.Holdbombhandover(hold);//掴んでいるかPlayerRotationクラスに教える（掴んでない）
+                    playerRotation.Holdbombhandover(hold);//掴んでいるかPlayerRotationクラスに教える（掴んでない）
                     boomEnemyAI.Holdbombhandover(hold);//掴んでいるかboomEnemyAIクラスに教える（掴んでない）
-                    ui.ChangeImage2();
+                    uIChange.ChangeImage2();
                 }
             }    
         }
@@ -109,9 +112,9 @@ public class ToHold : MonoBehaviour
     {
         //掴んでいる状態を解除
         hold = false;
-        pR.Holdbombhandover(hold);//掴んでいるかPlayerRotationクラスに教える（掴んでない）
+        playerRotation.Holdbombhandover(hold);//掴んでいるかPlayerRotationクラスに教える（掴んでない）
         boomEnemyAI.Holdbombhandover(hold);//掴んでいるかboomEnemyAIクラスに教える（掴んでない）
-        ui.ChangeImage2();
+        uIChange.ChangeImage2();
     }
 
     //運ぶ

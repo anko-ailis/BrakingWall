@@ -18,6 +18,7 @@ public class boomEnemyAI : MonoBehaviour
     [SerializeField] private GameObject explosionDamegEfect;//爆発エフェクト
     [SerializeField] private GameObject explosionNoDamegEfect;//爆発エフェクト
     [SerializeField] private string tagColor;
+    [SerializeField] private GameObject textObject;
     private GameObject holdbomb;                          //つかまれた爆弾の名前
     private bool playerInRange= false;
     private float countTimere = 0;
@@ -86,6 +87,9 @@ public class boomEnemyAI : MonoBehaviour
                 SelfDestruct();
             }
             //Debug.Log(countTimere);
+            //テキストを生み出す
+            //if (textMesh.text == null) { }
+                //Instantiate(textObject,0 ,0);
             textMesh.text = (destroyCountoTime - Mathf.Floor(countTimere)).ToString();
              
         }
@@ -104,21 +108,21 @@ public class boomEnemyAI : MonoBehaviour
         //Debug.Log("自爆するしかねぇ");
         //Debug.Log(Hold);
         //捕まっていないとダメージあり、捕まっていたらダメージなし
-        if(!Hold && !hitWall)
+        if(!Hold || !hitWall)
         {
-            Debug.Log("yesDameg");
+            //Debug.Log("yesDameg");
             Instantiate(explosionDamegEfect, this.gameObject.transform.position, explosionDamegEfect.transform.rotation);
         }
         else
         {
-            Debug.Log("noDameg");
+            //Debug.Log("noDameg");
             Instantiate(explosionNoDamegEfect, this.gameObject.transform.position, explosionNoDamegEfect.transform.rotation);
         }
         //掴まれている爆弾の時
         if (this.gameObject == holdbomb)
         {
 
-            Debug.Log("おしえたよ");
+            //Debug.Log("おしえたよ");
             toHold.SelfDestruct();//自爆したことをtoHoldに教える
         }
         Destroy(this.gameObject);

@@ -233,15 +233,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2da54ff80e769bc459fb19af2f045d40, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
-  toHold: {fileID: 0}
+  toHold: {fileID: 4493111661299930966, guid: 185258619a7a6074894271f017343f03, type: 3}
   playerObject: {fileID: 0}
   moveSpeed: 1
-  destroyCountoTime: 5
+  destroyCountoTime: 10
   perceptionRange: 10
   textMesh: {fileID: 0}
   explosionDamegEfect: {fileID: 607342300143883963, guid: 368fce8e208cf104989109508b7d6ad6, type: 3}
   explosionNoDamegEfect: {fileID: 8068090637481966786, guid: ccc89121089ead6449198fc698a6fe77, type: 3}
   tagColor: Color_Red
+  textObject: {fileID: 0}
 --- !u!114 &7491222960386719735
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -254,6 +255,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c72917413dd023c4e97942207db378e5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BombThrow
+  playerGameObject: {fileID: 0}
+  throwPosition: {fileID: 0}
   playerR: {fileID: 0}
 --- !u!50 &3803702114926463329
 Rigidbody2D:

@@ -7,12 +7,40 @@ public class EnemyRespawn : MonoBehaviour
 
     [SerializeField] public GameObject dummyEnemyPrefab;
     [SerializeField] public Transform firePoint;
-
+    private GameObject dummyenemy;
     public float speed = 10f;
     public float spawnTime = 2f;
 
     private float timer;
 
+    private void Update()
+    {
+        timer += Time.deltaTime;
+
+        if (timer >= spawnTime)
+        {
+            if(dummyenemy == null)
+                Respawn();
+
+            timer = 0f;
+        }
+        //Respawn();
+    }
+    // “G‚ª‚¢‚È‚­‚È‚Á‚½‚Æ‚«‚ÉŒÄ‚Ño‚·
+    public void Respawn()
+    {
+        dummyenemy = Instantiate(
+          dummyEnemyPrefab,
+          this.transform.position,
+          this.transform.rotation
+      );
+        Debug.Log(dummyenemy);
+        Rigidbody2D rb = dummyenemy.GetComponent<Rigidbody2D>();
+
+
+        rb.gravityScale = 0;
+        //rb.linearVelocity = Vector2.right * speed;
+    }
 
     //// ƒŠƒXƒ|[ƒ“‚Ü‚Å‚ÌŠÔ
     //public float respawnTime = 3f;
@@ -20,14 +48,14 @@ public class EnemyRespawn : MonoBehaviour
     //// “G‚ÌÅ‰‚ÌˆÊ’u
     //private Vector3 startPosition;
 
-    ////// “G‚ÌÅ‰‚Ì‰ñ“]
-    ////private Quaternion startRotation;
+    //// “G‚ÌÅ‰‚Ì‰ñ“]
+    //private Quaternion startRotation;
 
-    ////// Rigidbody2D
-    ////private Rigidbody2D rb;
+    //// Rigidbody2D
+    //private Rigidbody2D rb;
 
-    ////// •œŠˆ’†‚©‚Ç‚¤‚©
-    ////private bool isRespawning = false;
+    //// •œŠˆ’†‚©‚Ç‚¤‚©
+    //private bool isRespawning = false;
 
     //void Start()
     //{
@@ -41,33 +69,8 @@ public class EnemyRespawn : MonoBehaviour
     //    rb = GetComponent<Rigidbody2D>();
     //}
 
-    private void Update()
-    {
-        timer += Time.deltaTime;
-
-        if (timer >= spawnTime)
-        {
-            Respawn();
-            timer = 0f;
-        }
-        //Respawn();
-    }
-    // “G‚ª‚¢‚È‚­‚È‚Á‚½‚Æ‚«‚ÉŒÄ‚Ño‚·
-    public void Respawn()
-    {
-        GameObject dummyenemy = Instantiate(
-          dummyEnemyPrefab,
-          firePoint.position,
-          firePoint.rotation
-      );
-
-        Rigidbody2D rb = dummyenemy.GetComponent<Rigidbody2D>();
-
-
-        rb.gravityScale = 0;
-        //rb.linearVelocity = Vector2.right * speed;
-    }
-
+    //=================================================================
+    
     //IEnumerator RespawnCoroutine()
     //{
     //    // 3•b‘Ò‚Â

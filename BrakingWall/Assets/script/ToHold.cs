@@ -14,7 +14,7 @@ public class ToHold : MonoBehaviour //わかりやすいい変数名に変えておきました( ^-
     private BombThrow bombT;//BombThrowクラス
     private CircleCollider2D bombCollider;//爆弾のBoxCollider2D
     [SerializeField] private Transform grabPoint;//掴む位置
-    [SerializeField] private Transform rayPoint;//Rayの発射位置
+    [SerializeField] private Transform rayPoint;//Rayの発射位置  調べている場所が一緒なのでgrabPointに役割を集めました
 
     private float rayDistance = 0.5f;//Rayの距離
     private bool hold = false;//掴んでいるか判定
@@ -50,8 +50,8 @@ public class ToHold : MonoBehaviour //わかりやすいい変数名に変えておきました( ^-
         if (context.started)
         {
             //Rayを飛ばす
-            hit = Physics2D.Raycast(rayPoint.position, transform.right, rayDistance);
-            Debug.DrawRay(rayPoint.position, transform.forward.normalized * 10, Color.red);
+            hit = Physics2D.Raycast(grabPoint.position, transform.right, rayDistance);
+            Debug.DrawRay(grabPoint.position, transform.forward.normalized * 10, Color.red);
             //Rayが当たって当たったオブジェクトのタグが爆弾だった時
             if (hit.collider != null && hit.collider.tag == "Color_Blue" || hit.collider != null && hit.collider.tag == "Color_Green" || hit.collider != null && hit.collider.tag == "Color_Red")
             {
@@ -110,6 +110,18 @@ public class ToHold : MonoBehaviour //わかりやすいい変数名に変えておきました( ^-
     //爆弾が自爆したとき
     public void SelfDestruct()
     {
+        //if (boomEnemyAI == null)
+        //{
+        //    GameObject[] enemies = GameObject.FindGameObjectsWithTag("Player"); //プレイヤーtag持ちを集める
+        //    foreach (GameObject playerObject in enemies)      //集めたプレイヤーを探索する
+        //    {
+        //        Debug.Log(playerObject);
+        //        boomEnemyAI = playerObject.gameObject.GetComponent<boomEnemyAI>();
+        //    }
+        //}
+        Debug.Log(bomb);
+        boomEnemyAI = bomb.gameObject.GetComponent<boomEnemyAI>();
+        Debug.Log(boomEnemyAI);
         //掴んでいる状態を解除
         hold = false;
         playerRotation.Holdbombhandover(hold);//掴んでいるかPlayerRotationクラスに教える（掴んでない）

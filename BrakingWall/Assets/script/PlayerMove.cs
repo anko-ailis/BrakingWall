@@ -48,7 +48,7 @@ public class PlayerMove : MonoBehaviour
             //移動入力がある場合、プレイヤーを移動させる
             //Vector2 pos = moveInput.normalized * movespeed * Time.fixedDeltaTime;
             //rb.MovePosition(rb.position + pos);
-            Debug.Log($"moveInput{moveInput}");
+            //Debug.Log($"moveInput{moveInput}"); //InputSystemが反応しているか見る
             //rb.MovePosition(rb.position + (moveInput.normalized * movespeed * Time.fixedDeltaTime));
             moveObject.transform.Translate(moveInput * movespeed * Time.fixedDeltaTime);
         }

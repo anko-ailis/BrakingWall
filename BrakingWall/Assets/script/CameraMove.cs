@@ -3,7 +3,8 @@ using UnityEngine;
 public class CameraMove : MonoBehaviour
 {
     [SerializeField] private GameObject player; // プレイヤーのオブジェクト
-    [SerializeField] private float cameramoveSpeed = 0.5f;// カメラの移動速度
+    [SerializeField] private GameObject wallPos;// カメラの移動速度
+    //[SerializeField] private float cameramoveSpeed = 0.5f;// カメラの移動速度
     [SerializeField] private float cameraMaxUpn = 5; // カメラのY軸の上限
     [SerializeField] private float cameraMixDown = -5; // カメラのY軸の下限
     [SerializeField] private GameObject playerFather;   //プレイヤーの親オブジェクト
@@ -32,7 +33,7 @@ public class CameraMove : MonoBehaviour
 
             player = playerFather.transform.GetChild(0).gameObject;
 
-            Debug.Log(player);
+            //Debug.Log(player);
             //foreach (GameObject playerObject in enemies)      //集めたプレイヤーを探索する
             //{
 
@@ -60,8 +61,8 @@ public class CameraMove : MonoBehaviour
         {
             camerapositionY = player.transform.position.y;
         }
-        camerapositionX = camerapositionX + cameramoveSpeed * Time.deltaTime;
-        gameObject.transform.position = new Vector3(camerapositionX, camerapositionY, -10); // カメラの位置をプレイヤーの位置に合わせる
+        camerapositionX =  wallPos.transform.position.x + 8;
+        this.transform.position = new Vector3(camerapositionX, camerapositionY, -10); // カメラの位置をプレイヤーの位置に合わせる
 
 
     }

@@ -90,14 +90,14 @@ public class ReSpawn : MonoBehaviour
             //SposZ = BrakPl.PlayerSpawPos.transform.position.z;
             //pSawn = new Vector3(SposX, SposY, SposZ);
         }
-        Debug.Log(BrakPl.PlayerSpawPos);
+        //Debug.Log(BrakPl.PlayerSpawPos);
         if (BrakPl == null) BrakPl = this.transform.GetChild(0).gameObject.GetComponent<BrakingPlayer>();   //nullなら再読み込み
-        Debug.Log($"after::{BrakPl.PlayerSpawPos}");
+        //Debug.Log($"after::{BrakPl.PlayerSpawPos}");
         //Transform pSawn = ChekPoint.TraPoint;
         NewChild = Instantiate(PlayerPrefab , this.transform , true);   //子供としてプレイヤーを生む
         if (SurvivPlayer != null) Destroy(SurvivPlayer);            //プレイヤーがいるなら古いほうを消す
         SurvivPlayer = NewChild;
-        Debug.Log(BrakPl.PlayerSpawPos.transform.position);
+        //Debug.Log(BrakPl.PlayerSpawPos.transform.position);
         NewChild.transform.position = BrakPl.PlayerSpawPos.transform.position; //リスポーン地点に移動
         BrakPl = this.transform.GetChild(0).gameObject.GetComponent<BrakingPlayer>();//参照元を更新
         //NewChild.transform.position = pSawn.position;

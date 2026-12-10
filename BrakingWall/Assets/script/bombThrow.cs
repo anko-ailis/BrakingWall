@@ -1,14 +1,39 @@
 //爆弾を投げる
 using UnityEngine;
+using UnityEngine.InputSystem;
 public class BombThrow : MonoBehaviour
 {
+    [SerializeField] GameObject playerGameObject;   //プレイヤー
+    [SerializeField] Transform throwPosition;      //投げる向き
     [SerializeField] PlayerRotation playerR;//PlayerRotationクラス
+    private Vector2 GrabRotatPos;
+    private Vector2 throwRotat;
     private bool moving = false;//爆弾が動いているか判定
     private float speed = 5f; // 移動速度
     private float moveX = 10;//移動方向X
     private float moveY = 0;//移動方向Y
-    private int direction = 0;//プレイヤーの向き
+    //private int direction = 0;//プレイヤーの向き
     boomEnemyAI BomAI;
+
+    private void Start()
+    {
+        /*
+        if (playerGameObject == null)   //プレイヤーを探して入れる
+        {
+            GameObject[] enemies = GameObject.FindGameObjectsWithTag("Player"); //プレイヤーtag持ちを集める
+            foreach (GameObject playerObject in enemies)      //集めたプレイヤーを探索する
+            {
+                if(playerObject != null)
+                playerGameObject = playerObject.gameObject;
+                //Debug.Log($"{playerGameObject}");
+            }
+        }
+        if(throwPosition ==null)    //投げる位置をローカルで取得
+        {
+            throwPosition = playerGameObject.transform.GetChild(1);
+            Debug.Log($"MyChild::{throwPosition},{throwPosition.localPosition}");
+        }*/
+    }
     void Update()
     {
         BomAI = this.gameObject.GetComponent<boomEnemyAI>();
@@ -24,6 +49,11 @@ public class BombThrow : MonoBehaviour
     {
         //爆弾が動くことを許可する
         moving = true;
+
+        //プレイヤーと投げる位置の差から飛んでいく向きを測定
+        moveX = throwRotat.x * 10;
+        moveY = throwRotat.y * 10;
+        /*
         //プレイヤーの向きをplayerRに聞く
         direction = playerR.directionhandover();
         //プレイヤーの向きに合わせて爆弾の移動方向を決める
@@ -45,7 +75,7 @@ public class BombThrow : MonoBehaviour
                 moveX = 10;
                 moveY = 0;
                 break;
-        }
+        }*/
     }
     //動いているかを教える
     public bool handover()
@@ -63,5 +93,16 @@ public class BombThrow : MonoBehaviour
                 BomAI.SelfDestruct();
             }    
         }
+    }
+
+    //移動入力を受け取るメソッド  つかみ位置を変更する
+    public void OnMove(InputAction.CallbackContext context)
+    {
+        //移動入力を取得
+        GrabRotatPos = context.ReadValue<Vector2>();
+        //Debug.Log($"Grab");
+        if (GrabRotatPos.x != 0 || GrabRotatPos.y != 0)
+        throwRotat = GrabRotatPos;
+        //Debug.Log($"Throw{throwRotat}");
     }
 }

@@ -27,6 +27,10 @@ public class PlayerMove : MonoBehaviour
 
     void FixedUpdate()
     {
+        if (rb == null) // rb‚ªÁ‚¦‚½‚ç“ü‚ê‚é
+        {
+            rb = moveObject.transform.GetChild(0).gameObject.GetComponent<Rigidbody2D>();
+        }
 
         //Debug.Log($"wallpos:{wallObject.transform.position.x}/player{this.transform.position.x}");
 
@@ -84,7 +88,7 @@ public class PlayerMove : MonoBehaviour
     {
         //ˆÚ“®“ü—Í‚ğæ“¾
         moveInput = context.ReadValue<Vector2>();
-        Debug.Log($"moveCall");
+        //Debug.Log($"moveCall");
     }
 
 

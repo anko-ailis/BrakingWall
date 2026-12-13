@@ -15,7 +15,7 @@ public class ToHold : MonoBehaviour //わかりやすいい変数名に変えておきました( ^-
     private CircleCollider2D bombCollider;//爆弾のBoxCollider2D
     [SerializeField] private Transform grabPoint;//掴む位置
     [SerializeField] private Transform rayPoint;//Rayの発射位置  調べている場所が一緒なのでgrabPointに役割を集めました
-
+    [SerializeField] GameObject chekobj;
     private float rayDistance = 0.5f;//Rayの距離
     private bool hold = false;//掴んでいるか判定
     private bool thereissutamina = false;//スタミナが足りているか判定
@@ -24,6 +24,7 @@ public class ToHold : MonoBehaviour //わかりやすいい変数名に変えておきました( ^-
 
     void Update()
     {
+        chekobj = bomb;
         //掴んでいい時
         if (hold == true)
         {
@@ -119,9 +120,9 @@ public class ToHold : MonoBehaviour //わかりやすいい変数名に変えておきました( ^-
         //        boomEnemyAI = playerObject.gameObject.GetComponent<boomEnemyAI>();
         //    }
         //}
-        Debug.Log(bomb);
-        boomEnemyAI = bomb.gameObject.GetComponent<boomEnemyAI>();
-        Debug.Log(boomEnemyAI);
+        Debug.Log(bomb);                                                //スポーンした奴がbombとEnemyAIが入っていない=>入らないと敵が死なない＆飛んでいかない
+        Debug.Log($"AI{boomEnemyAI}");
+        boomEnemyAI = bomb.gameObject.GetComponent<boomEnemyAI>();      //スポーンした奴がnukkエラーを吐く位置
         //掴んでいる状態を解除
         hold = false;
         playerRotation.Holdbombhandover(hold);//掴んでいるかPlayerRotationクラスに教える（掴んでない）

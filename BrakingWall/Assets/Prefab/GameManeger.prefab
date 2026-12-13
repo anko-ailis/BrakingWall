@@ -13,8 +13,8 @@ GameObject:
   - component: {fileID: 8788712144774740289}
   - component: {fileID: 1310052557569049799}
   - component: {fileID: 8464448937697985320}
-  - component: {fileID: 7426361069734196859}
   - component: {fileID: 929975283096293424}
+  - component: {fileID: 50998380616883510}
   m_Layer: 0
   m_Name: GameManeger
   m_TagString: Untagged
@@ -99,23 +99,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   sutaminaSlider: {fileID: 0}
---- !u!114 &7426361069734196859
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 939071414239001541}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 08166c2fe4a26524c8a83d933b83d981, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  moveObject: {fileID: 8026683411299900064, guid: 185258619a7a6074894271f017343f03, type: 3}
-  wallMove: {fileID: 0}
-  wallObject: {fileID: 0}
-  movespeed: 10
-  walldistance: 16
 --- !u!114 &929975283096293424
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -143,8 +126,56 @@ MonoBehaviour:
   m_ActionEvents:
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 50998380616883510}
         m_TargetAssemblyTypeName: PlayerMove, Assembly-CSharp
+        m_MethodName: OnMove
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 6322683570539397001}
+        m_TargetAssemblyTypeName: rotatGrab, Assembly-CSharp
+        m_MethodName: OnMove
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: BombThrow, Assembly-CSharp
+        m_MethodName: OnMove
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: BombThrow, Assembly-CSharp
+        m_MethodName: OnMove
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: BombThrow, Assembly-CSharp
         m_MethodName: OnMove
         m_Mode: 0
         m_Arguments:
@@ -250,6 +281,23 @@ MonoBehaviour:
   m_DefaultActionMap: Player
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
+--- !u!114 &50998380616883510
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 939071414239001541}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08166c2fe4a26524c8a83d933b83d981, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  moveObject: {fileID: 3700940579084972149}
+  wallMove: {fileID: 0}
+  wallObject: {fileID: 0}
+  movespeed: 10
+  walldistance: 20
 --- !u!1001 &6645311733352966869
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -298,6 +346,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3900751267278268205, guid: 185258619a7a6074894271f017343f03, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4007172963206651212, guid: 185258619a7a6074894271f017343f03, type: 3}
       propertyPath: wallMove
       value: 
@@ -326,6 +378,18 @@ PrefabInstance:
       propertyPath: playerRotation
       value: 
       objectReference: {fileID: 1312704297392723247}
+    - target: {fileID: 5624796142723530746, guid: 185258619a7a6074894271f017343f03, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5959252378259859253, guid: 185258619a7a6074894271f017343f03, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5959252378259859253, guid: 185258619a7a6074894271f017343f03, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.3
+      objectReference: {fileID: 0}
     - target: {fileID: 8026683411299900064, guid: 185258619a7a6074894271f017343f03, type: 3}
       propertyPath: m_Name
       value: Player
@@ -335,30 +399,55 @@ PrefabInstance:
     - {fileID: 5356563443436937042, guid: 185258619a7a6074894271f017343f03, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1374602749463901034, guid: 185258619a7a6074894271f017343f03, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6322683570539397001}
   m_SourcePrefab: {fileID: 100100000, guid: 185258619a7a6074894271f017343f03, type: 3}
 --- !u!114 &1312704297392723247 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5624796142723530746, guid: 185258619a7a6074894271f017343f03, type: 3}
   m_PrefabInstance: {fileID: 6645311733352966869}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 0
+  m_GameObject: {fileID: 3700940579084972149}
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8d201e706f948bc4ca94fedd224fe6cc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+--- !u!1 &3700940579084972149 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8026683411299900064, guid: 185258619a7a6074894271f017343f03, type: 3}
+  m_PrefabInstance: {fileID: 6645311733352966869}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &5292815160286179051 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1534382257678435390, guid: 185258619a7a6074894271f017343f03, type: 3}
   m_PrefabInstance: {fileID: 6645311733352966869}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &5704778949736733119 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1374602749463901034, guid: 185258619a7a6074894271f017343f03, type: 3}
+  m_PrefabInstance: {fileID: 6645311733352966869}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6322683570539397001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5704778949736733119}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2dfa0778f1485974bb4fc8e35989cb06, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::rotatGrab
 --- !u!114 &7089332736872136067 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4493111661299930966, guid: 185258619a7a6074894271f017343f03, type: 3}
   m_PrefabInstance: {fileID: 6645311733352966869}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 3700940579084972149}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6615c4cea94cfb14aa338b5085d1004d, type: 3}

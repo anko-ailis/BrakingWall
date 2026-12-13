@@ -29,6 +29,7 @@ public class boomEnemyAI : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        Transform textA = this.transform.GetChild(0).gameObject.transform;  //子供のキャンバスを取得（予定）
         if (toHold == null)
         {
             GameObject[] enemies = GameObject.FindGameObjectsWithTag("Player"); //プレイヤーtag持ちを集める
@@ -37,6 +38,14 @@ public class boomEnemyAI : MonoBehaviour
                 toHold = playerObject.gameObject.GetComponent<ToHold>();
             }
         }
+        if (textMesh == null)   //テキストボックスが入っていなかったら入れる
+        {
+
+            //Debug.Log($"{textA.GetChild(0).GetComponent<TextMeshProUGUI>()}");
+            textMesh = textA.GetChild(0).GetComponent<TextMeshProUGUI>();   //子供の子供(テキストボックス)を入れる
+            //textMesh = this.gameObject.transform.GetChild(0).gameObject.transform.GetChild(0).gameObject.TextMeshProUGUI;
+        }
+        //Debug.Log(destroyCountoTime.ToString());
         textMesh.text = destroyCountoTime.ToString();
         hitWall = false;
     }
@@ -89,7 +98,8 @@ public class boomEnemyAI : MonoBehaviour
             //Debug.Log(countTimere);
             //テキストを生み出す
             //if (textMesh.text == null) { }
-                //Instantiate(textObject,0 ,0);
+            //Instantiate(textObject,0 ,0);
+            Debug.Log((destroyCountoTime - Mathf.Floor(countTimere)).ToString());
             textMesh.text = (destroyCountoTime - Mathf.Floor(countTimere)).ToString();
              
         }
@@ -145,7 +155,7 @@ public class boomEnemyAI : MonoBehaviour
         {
             minDistance = Mathf.Infinity;  // 感知範囲（最初は無限大にしておく）(Mathf.Infinityを書き換えて感知範囲をどうにかする)
 
-            Debug.Log(minDistance); 
+            //Debug.Log(minDistance); 
         }
         else 
         {
@@ -186,7 +196,7 @@ public class boomEnemyAI : MonoBehaviour
         //壊れる壁かつ指定した色だとお互い壊れる
         if(collision.gameObject.transform.parent!= null &&collision.gameObject.transform.parent.CompareTag("Brake_wall"))
         {
-            Debug.Log("parentr"+ collision.gameObject.transform.parent.tag);
+            //Debug.Log("parentr"+ collision.gameObject.transform.parent.tag);
             if (collision.gameObject.CompareTag(tagColor))
             {
                 hitWall = true;
@@ -207,4 +217,35 @@ public class boomEnemyAI : MonoBehaviour
     {
         holdbomb = newbonb;
     }
+
+    //foreach (変数 現在値 in 探索する配列)
+
+    //private Transform GetDeepestChild(Transform parent)     //子供の深さを調べる
+    //{
+    //    if (parent.childCount == 0)
+    //        return parent;
+
+    //    // 最初の子を基準に最深を探索
+    //    Transform deepest = parent.GetChild(0);
+
+    //    foreach (Transform child in parent)
+    //    {
+    //        Transform d = GetDeepestChild(child);
+    //        // より深い階層なら更新
+    //        if (GetDepth(d) > GetDepth(deepest))
+    //            deepest = d;
+    //    }
+
+    //    return deepest;
+    //}
+    //private int GetDepth(Transform trans)
+    //{
+    //    int depth = 0;
+    //    while (trans.childCount != null)
+    //    {
+    //        depth++;
+    //        trans = trans.parent;
+    //    }
+    //    return depth;
+    //}
 }

@@ -119,6 +119,7 @@ MonoBehaviour:
   explosionNoDamegEfect: {fileID: 8068090637481966786, guid: ccc89121089ead6449198fc698a6fe77, type: 3}
   tagColor: Color_Green
   textObject: {fileID: 0}
+  Hold: 0
 --- !u!114 &2295386962830874766
 MonoBehaviour:
   m_ObjectHideFlags: 0

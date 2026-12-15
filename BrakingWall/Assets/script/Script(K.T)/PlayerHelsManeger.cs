@@ -28,16 +28,17 @@ public class PlayerHelsManeger : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.E))
-        {
-            lifeCount = 3;
-            LifeCounterManegre();
-        }
-        if (Input.GetKeyDown(KeyCode.T))
-        {
-            lifeCount = 1;
-            LifeCounterManegre();
-        }
+        //テスト用
+        //if (Input.GetKeyDown(KeyCode.E))
+        //{
+        //    lifeCount = 3;
+        //    LifeCounterManegre();
+        //}
+        //if (Input.GetKeyDown(KeyCode.T))
+        //{
+        //    lifeCount = 1;
+        //    LifeCounterManegre();
+        //}
         LifeCounterManegre();
         //lifeText.text = lifeCount.ToString();
     }
@@ -47,6 +48,7 @@ public class PlayerHelsManeger : MonoBehaviour
         //HPに応じてHPのUIの表示、非表示にする
         for (int i = 0; i < helseImage.Length; i++)
         {
+            Debug.Log(lifeCount);
             if (lifeCount > i)
             {
                 //Debug.Log(lifeCount + "/" + helseImage[i]);

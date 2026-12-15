@@ -6,18 +6,19 @@ public class BombThrow : MonoBehaviour
     [SerializeField] GameObject playerGameObject;   //プレイヤー
     [SerializeField] Transform throwPosition;      //投げる向き
     [SerializeField] PlayerRotation playerR;//PlayerRotationクラス
+    private PlayerMove pMove;
     private Vector2 GrabRotatPos;
     private Vector2 throwRotat;
     private bool moving = false;//爆弾が動いているか判定
     private float speed = 5f; // 移動速度
-    private float moveX = 10;//移動方向X
+    private float moveX = 0;//移動方向X
     private float moveY = 0;//移動方向Y
     //private int direction = 0;//プレイヤーの向き
     boomEnemyAI BomAI;
 
     private void Start()
     {
-        /*
+        
         if (playerGameObject == null)   //プレイヤーを探して入れる
         {
             GameObject[] enemies = GameObject.FindGameObjectsWithTag("Player"); //プレイヤーtag持ちを集める
@@ -25,9 +26,10 @@ public class BombThrow : MonoBehaviour
             {
                 if(playerObject != null)
                 playerGameObject = playerObject.gameObject;
+                pMove = playerGameObject.transform.parent.GetComponent<PlayerMove>();
                 //Debug.Log($"{playerGameObject}");
             }
-        }
+        }/*
         if(throwPosition ==null)    //投げる位置をローカルで取得
         {
             throwPosition = playerGameObject.transform.GetChild(1);
@@ -37,11 +39,22 @@ public class BombThrow : MonoBehaviour
     void Update()
     {
         BomAI = this.gameObject.GetComponent<boomEnemyAI>();
+        //Debug.Log($"X{pMove.inputX}/:/{moveX}");
+        //Debug.Log($"{pMove.inputY}/:/{moveY}");        
+        if (pMove.inputX != 0 || pMove.inputY != 0)
+        {
+            //プレイヤーと投げる位置の差から飛んでいく向きを測定
+            //moveX = throwRotat.x * 10;
+            //moveY = throwRotat.y * 10;
+            moveX = pMove.inputX * 10;
+            moveY = pMove.inputY * 10;
+        }
         //爆弾が動いていい時
         if (moving == true)
         {
+            
             //爆弾を動かす
-            transform.position += new Vector3(moveX, moveY, 0) * speed * Time.deltaTime;
+            this.transform.position += new Vector3(moveX, moveY, 0) * speed * Time.deltaTime;
         }
     }
     //投げる
@@ -50,9 +63,8 @@ public class BombThrow : MonoBehaviour
         //爆弾が動くことを許可する
         moving = true;
 
-        //プレイヤーと投げる位置の差から飛んでいく向きを測定
-        moveX = throwRotat.x * 10;
-        moveY = throwRotat.y * 10;
+
+
         /*
         //プレイヤーの向きをplayerRに聞く
         direction = playerR.directionhandover();

@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5959252378259859253}
+  - component: {fileID: 2523432605838327855}
   m_Layer: 0
   m_Name: GrabPoint
   m_TagString: Untagged
@@ -25,43 +26,24 @@ Transform:
   m_GameObject: {fileID: 1374602749463901034}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.003, y: -0.18, z: 0}
+  m_LocalPosition: {x: 0, y: -0.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1534382257678435390}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &3900751267278268205
-GameObject:
+--- !u!114 &2523432605838327855
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 5205848951819931940}
-  m_Layer: 0
-  m_Name: RayPoint
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &5205848951819931940
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3900751267278268205}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.028, y: -0.372, z: 0}
-  m_LocalScale: {x: 5, y: 5, z: 5}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1534382257678435390}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_GameObject: {fileID: 1374602749463901034}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2dfa0778f1485974bb4fc8e35989cb06, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::rotatGrab
 --- !u!1 &8026683411299900064
 GameObject:
   m_ObjectHideFlags: 0
@@ -99,7 +81,6 @@ Transform:
   m_LocalScale: {x: 1.5, y: 1.5, z: 0.5}
   m_ConstrainProportionsScale: 1
   m_Children:
-  - {fileID: 5205848951819931940}
   - {fileID: 5959252378259859253}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -237,11 +218,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6615c4cea94cfb14aa338b5085d1004d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  sliderExample: {fileID: 0}
-  uIChange: {fileID: 0}
+  sliderExample: {fileID: 8464448937697985320, guid: ffcf8e8369d08c34092589dc5cba36fa, type: 3}
+  uIChange: {fileID: 1310052557569049799, guid: ffcf8e8369d08c34092589dc5cba36fa, type: 3}
   playerRotation: {fileID: 5624796142723530746}
   grabPoint: {fileID: 5959252378259859253}
-  rayPoint: {fileID: 5205848951819931940}
+  rayPoint: {fileID: 0}
 --- !u!114 &5624796142723530746
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -249,7 +230,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8026683411299900064}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8d201e706f948bc4ca94fedd224fe6cc, type: 3}
   m_Name: 

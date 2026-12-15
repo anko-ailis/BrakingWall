@@ -11,6 +11,8 @@ public class PlayerMove : MonoBehaviour
     private Rigidbody2D rb;//Rigidbody2Dコンポーネント
     private Vector2 moveInput;//移動入力
     private float wallpositionX; // 壁のX軸 
+    public float inputX;
+    public float inputY;
     private void Start()
     {
         if (moveObject == null) {
@@ -88,6 +90,8 @@ public class PlayerMove : MonoBehaviour
     {
         //移動入力を取得
         moveInput = context.ReadValue<Vector2>();
+        inputX = moveInput.x;
+        inputY = moveInput.y;
         //Debug.Log($"moveCall");
     }
 

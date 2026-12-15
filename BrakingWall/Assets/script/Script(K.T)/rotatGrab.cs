@@ -5,16 +5,18 @@ using UnityEngine.InputSystem;
 /// </summary>
 public class rotatGrab : MonoBehaviour
 {
+    PlayerMove playerMove;
     private Vector2 GrabRotatPos;
     void Start()
     {
-        
+        playerMove = this.transform.root.GetComponent<PlayerMove>();
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+        if(playerMove.inputX != 0 || playerMove.inputY != 0)
+        this.transform.localPosition = new Vector3 (playerMove.inputX, playerMove.inputY, this.transform.position.z);
     }
 
     //移動入力を受け取るメソッド  つかみ位置を変更する
@@ -22,8 +24,7 @@ public class rotatGrab : MonoBehaviour
     {
         //移動入力を取得
         GrabRotatPos = context.ReadValue<Vector2>();
-        Debug.Log($"Grab{GrabRotatPos}");
-        if(GrabRotatPos.x != 0 || GrabRotatPos.y != 0)
-        this.transform.localPosition = new Vector3 (GrabRotatPos.x , GrabRotatPos.y , this.transform.position.z);
+        //Debug.Log($"Grab{GrabRotatPos}");
+
     }
 }

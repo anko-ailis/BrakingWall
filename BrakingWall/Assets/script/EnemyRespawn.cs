@@ -5,35 +5,41 @@ using System.Threading;
 public class EnemyRespawn : MonoBehaviour
 {
 
-    [SerializeField] public GameObject dummyEnemyPrefab;
-    [SerializeField] public Transform firePoint;
+    [SerializeField] public GameObject dummyEnemyPrefab;    //生み出す敵
+    [SerializeField] public Transform enemyParent;           //育ての親
     private GameObject dummyenemy;
     public float speed = 10f;
-    public float spawnTime = 2f;
+    [SerializeField] public float spawnTime = 2f;
 
     private float timer;
 
     private void Update()
     {
         timer += Time.deltaTime;
-
-        if (timer >= spawnTime)
+        if(dummyenemy != null)
         {
-            if(dummyenemy == null)
-                Respawn();
-
             timer = 0f;
+
+        }
+        if (timer >= spawnTime && dummyenemy == null)
+        {
+            Respawn();
         }
         //Respawn();
+        if (enemyParent ==null)
+        {
+            enemyParent = transform.Find("EnemySpawner");
+        }
     }
     // 敵がいなくなったときに呼び出す
     public void Respawn()
-    {
+    {   //敵のスポーン
         dummyenemy = Instantiate(
           dummyEnemyPrefab,
           this.transform.position,
           this.transform.rotation
       );
+        dummyenemy.transform.SetParent(enemyParent);    //子供にする
         Debug.Log(dummyenemy);
         Rigidbody2D rb = dummyenemy.GetComponent<Rigidbody2D>();
 

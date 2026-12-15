@@ -14,4 +14,5 @@ public class Scene : MonoBehaviour
         SceneManager.LoadScene(_loadScene);
     }
 
+    
 }

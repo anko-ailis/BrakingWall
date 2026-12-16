@@ -9,7 +9,8 @@ public class ReSpawn : MonoBehaviour
     [Tooltip("スポーンさせるプレイヤーとなるPrefab")]
     [SerializeField] private GameObject PlayerPrefab;
     [Tooltip("初期スポーン")]
-    [SerializeField] private Vector3 SpawnPoiont;
+    [SerializeField] private Vector3 StartSpawn;
+    [SerializeField] private Transform SpawnPoiont;
     [SerializeField] private GameObject SurvivPlayer;
     BrakingPlayer BrakPl;
     [Tooltip("以下確認用")]
@@ -52,7 +53,8 @@ public class ReSpawn : MonoBehaviour
         //プレイヤーが死んだらリスポーンさせる
         if (SurvivPlayer == null)
         {
-            SurvivPlayer = Instantiate(PlayerPrefab, this.transform, true);
+            SurvivPlayer = Instantiate(PlayerPrefab, StartSpawn, PlayerPrefab.transform.rotation);
+            SurvivPlayer.transform.SetParent(this.transform);
             SpawnPlayer();
             BrakPl = this.transform.GetChild(0).gameObject.GetComponent<BrakingPlayer>();
             //SpawnChek();
@@ -82,7 +84,7 @@ public class ReSpawn : MonoBehaviour
         //float SposX, SposY, SposZ;
         //Debug.Log(SurvivPlayer);
         //pSawn = ChekPoint.TraPoint;
-        if (SurvivPlayer != null)
+        if (SurvivPlayer != null || BrakPl == null)//nullなら読み込み
         {
             BrakPl = this.transform.GetChild(0).gameObject.GetComponent<BrakingPlayer>();
             //SposX = BrakPl.PlayerSpawPos.transform.position.x;      //座標取得
@@ -90,11 +92,8 @@ public class ReSpawn : MonoBehaviour
             //SposZ = BrakPl.PlayerSpawPos.transform.position.z;
             //pSawn = new Vector3(SposX, SposY, SposZ);
         }
-        //Debug.Log(BrakPl.PlayerSpawPos);
-        if (BrakPl == null) BrakPl = this.transform.GetChild(0).gameObject.GetComponent<BrakingPlayer>();   //nullなら再読み込み
-        //Debug.Log($"after::{BrakPl.PlayerSpawPos}");
-        //Transform pSawn = ChekPoint.TraPoint;
-        NewChild = Instantiate(PlayerPrefab , this.transform , true);   //子供としてプレイヤーを生む
+        NewChild = Instantiate(PlayerPrefab, StartSpawn, PlayerPrefab.transform.rotation);   //プレイヤーを生む
+        NewChild.transform.SetParent(this.transform);//子供にする
         if (SurvivPlayer != null) Destroy(SurvivPlayer);            //プレイヤーがいるなら古いほうを消す
         SurvivPlayer = NewChild;
         //Debug.Log(BrakPl.PlayerSpawPos.transform.position);
@@ -105,7 +104,7 @@ public class ReSpawn : MonoBehaviour
     //初期スポーン地点をプレイヤーの初期位置にする
     private void SpawnChek() 
     {
-        SpawnPoiont = new Vector3(this.transform.GetChild(0).position.x,
+        StartSpawn = new Vector3(this.transform.GetChild(0).position.x,
     this.transform.GetChild(0).position.y,
     this.transform.GetChild(0).position.z);
     }

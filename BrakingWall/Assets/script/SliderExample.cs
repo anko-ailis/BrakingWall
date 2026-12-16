@@ -16,20 +16,24 @@ public class SliderExample : MonoBehaviour
     }
     void Update()
     {
+        //Debug.Log($"{currentsutamina} = {currentsutamina + 50 * Time.deltaTime}");
+        if (currentsutamina < maxsutamina)   //回復上限の追加
         currentsutamina += 50 * Time.deltaTime; // スタミナを徐々に回復
         sutaminaSlider.value = currentsutamina; // スライダー UI に反映
     }
     public bool IsStaminaAvailable()
     {
-        if (currentsutamina >= 100)// スタミナが足りている場合
+        //Debug.Log($"beforスタミナ{currentsutamina}");
+        if (currentsutamina >= 50)// スタミナが足りている場合
         {
-            currentsutamina -= 100; // スタミナを減少
+            currentsutamina -= 50; // スタミナを減少
             thereissutamina = true; // スタミナがあることを示す
         }
         else
         {
             thereissutamina = false; // スタミナが不足していることを示す
         }
+        Debug.Log($"afterスタミナ{currentsutamina}");
         return thereissutamina; // スタミナが足りてるかかどうかを返す
     }
 }

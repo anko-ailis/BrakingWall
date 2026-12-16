@@ -31,7 +31,7 @@ public class PlayerMove : MonoBehaviour
     {
         if (rb == null) // rbÇ™è¡Ç¶ÇΩÇÁì¸ÇÍÇÈ
         {
-            rb = moveObject.transform.GetChild(0).gameObject.GetComponent<Rigidbody2D>();
+            rb = moveObject.gameObject.GetComponent<Rigidbody2D>();
         }
 
         //Debug.Log($"wallpos:{wallObject.transform.position.x}/player{this.transform.position.x}");

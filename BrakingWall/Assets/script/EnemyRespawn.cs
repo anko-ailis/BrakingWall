@@ -7,6 +7,7 @@ public class EnemyRespawn : MonoBehaviour
 
     [SerializeField] public GameObject dummyEnemyPrefab;    //生み出す敵
     [SerializeField] public Transform enemyParent;           //育ての親
+    [SerializeField] private GameObject destroyerWall;  //壁
     private GameObject dummyenemy;
     public float speed = 10f;
     [SerializeField] public float spawnTime = 2f;
@@ -15,20 +16,29 @@ public class EnemyRespawn : MonoBehaviour
 
     private void Update()
     {
-        timer += Time.deltaTime;
-        if(dummyenemy != null)
+        
+        if(dummyenemy == null)//
         {
-            timer = 0f;
-
+            timer += Time.deltaTime;
         }
         if (timer >= spawnTime && dummyenemy == null)
         {
             Respawn();
+            timer = 0;
         }
         //Respawn();
         if (enemyParent ==null)
         {
             enemyParent = transform.Find("EnemySpawner");
+        }
+        if(destroyerWall == null)
+        {
+            destroyerWall = GameObject.Find("Deathwall");
+        }
+        if(destroyerWall.transform.position.x > this.transform.position.x)  //壁を過ぎたら動かなくする
+        {
+            Destroy(dummyenemy); 
+            gameObject.SetActive(false);
         }
     }
     // 敵がいなくなったときに呼び出す
@@ -40,7 +50,7 @@ public class EnemyRespawn : MonoBehaviour
           this.transform.rotation
       );
         dummyenemy.transform.SetParent(enemyParent);    //子供にする
-        Debug.Log(dummyenemy);
+        //Debug.Log(dummyenemy);
         Rigidbody2D rb = dummyenemy.GetComponent<Rigidbody2D>();
 
 

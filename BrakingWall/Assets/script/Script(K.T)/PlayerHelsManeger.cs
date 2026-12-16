@@ -48,7 +48,7 @@ public class PlayerHelsManeger : MonoBehaviour
         //HP‚É‰‚¶‚ÄHP‚ÌUI‚Ì•\¦A”ñ•\¦‚É‚·‚é
         for (int i = 0; i < helseImage.Length; i++)
         {
-            Debug.Log(lifeCount);
+            //Debug.Log(lifeCount);
             if (lifeCount > i)
             {
                 //Debug.Log(lifeCount + "/" + helseImage[i]);

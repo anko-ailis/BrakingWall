@@ -35,7 +35,8 @@ public class boomEnemyAI : MonoBehaviour
             GameObject[] enemies = GameObject.FindGameObjectsWithTag("Player"); //プレイヤーtag持ちを集める
             foreach (GameObject playerObject in enemies)      //集めたプレイヤーを探索する
             {
-                toHold = playerObject.gameObject.GetComponent<ToHold>();
+                Debug.Log("enemies" + enemies[0].name);
+                toHold = playerObject.transform.parent.gameObject.GetComponent<ToHold>();
             }
         }
         if (textMesh == null)   //テキストボックスが入っていなかったら入れる
@@ -99,7 +100,7 @@ public class boomEnemyAI : MonoBehaviour
             //テキストを生み出す
             //if (textMesh.text == null) { }
             //Instantiate(textObject,0 ,0);
-            Debug.Log((destroyCountoTime - Mathf.Floor(countTimere)).ToString());
+            //Debug.Log((destroyCountoTime - Mathf.Floor(countTimere)).ToString());
             textMesh.text = (destroyCountoTime - Mathf.Floor(countTimere)).ToString();
              
         }
@@ -211,7 +212,7 @@ public class boomEnemyAI : MonoBehaviour
     public void Holdbombhandover(bool newhold)
     {
         Hold = newhold;
-        Debug.Log("Holdbombhandover" + Hold);
+        //Debug.Log("Holdbombhandover" + Hold);
     }
     public void Holdbombnamehandover(GameObject newbonb)
     {

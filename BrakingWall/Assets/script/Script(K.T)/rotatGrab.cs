@@ -19,7 +19,7 @@ public class rotatGrab : MonoBehaviour
         this.transform.localPosition = new Vector3 (playerMove.inputX, playerMove.inputY, this.transform.position.z);
     }
 
-    //移動入力を受け取るメソッド  つかみ位置を変更する
+    //移動入力を受け取るメソッド  つかみ位置を変更する=>入力の値を参照して回すよう変更したため不必要
     public void OnMove(InputAction.CallbackContext context)
     {
         //移動入力を取得

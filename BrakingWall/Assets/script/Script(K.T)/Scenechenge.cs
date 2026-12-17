@@ -24,9 +24,9 @@ public class Scene : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Player")) 
         {
-            if(_goalScene != null)
-                SceneManager.LoadScene(_goalScene);
-            else
+            //if(_goalScene != null)
+            //    SceneManager.LoadScene(_goalScene);
+            //else
                 SceneManager.LoadScene(sceneName);
         }
     }

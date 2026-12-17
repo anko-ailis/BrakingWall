@@ -13,6 +13,7 @@ public class PlayerMove : MonoBehaviour
     private float wallpositionX; // 壁のX軸 
     public float inputX;
     public float inputY;
+    public Vector2 vecPMove;
     private void Start()
     {
         if (moveObject == null) {
@@ -29,6 +30,15 @@ public class PlayerMove : MonoBehaviour
 
     void FixedUpdate()
     {
+        if (moveObject == null)
+        {
+            GameObject[] enemt = GameObject.FindGameObjectsWithTag("Player"); //プレイヤーtag持ちを集める
+            foreach (GameObject playerTag in enemt)      //集めたプレイヤーを探索する
+            {
+                moveObject = playerTag;
+                Debug.Log($"player={moveObject}");
+            }
+        }
         if (rb == null) // rbが消えたら入れる
         {
             rb = moveObject.gameObject.GetComponent<Rigidbody2D>();
@@ -92,6 +102,7 @@ public class PlayerMove : MonoBehaviour
         moveInput = context.ReadValue<Vector2>();
         inputX = moveInput.x;
         inputY = moveInput.y;
+        vecPMove = moveInput;
         //Debug.Log($"moveCall");
     }
 

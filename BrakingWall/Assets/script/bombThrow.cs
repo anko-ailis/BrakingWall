@@ -54,9 +54,10 @@ public class BombThrow : MonoBehaviour
         //”š’e‚ª“®‚¢‚Ä‚¢‚¢Žž
         if (moving == true)
         {
-            Debug.Log($"{moveX}={pMove.inputX * 10} / {moveY}={pMove.inputY * 10}");
+            
             //”š’e‚ð“®‚©‚·
             this.transform.position += new Vector3(moveX, moveY, 0) * speed * Time.deltaTime;
+            Debug.Log($"{moveX}={pMove.inputX * 10} / {moveY}={pMove.inputY * 10}");
         }
     }
     //“Š‚°‚é

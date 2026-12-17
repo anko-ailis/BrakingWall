@@ -41,6 +41,7 @@ public class ToHold : MonoBehaviour //わかりやすいい変数名に変えておきました( ^-
     {
         if (playerRotation == null)
             playerRotation = this.transform.GetChild(0).gameObject.GetComponent<PlayerRotation>();
+
         if (grabPoint == null)
         {
             grabPoint = this.transform.GetChild(0).transform.GetChild(0);
@@ -83,13 +84,16 @@ public class ToHold : MonoBehaviour //わかりやすいい変数名に変えておきました( ^-
         //{
         //Debug.Log($"player{this.transform.GetChild(0).transform.position}");
         //Debug.Log($"grab{grabPoint.position}");
-        //Rayを飛ばす
-        hit = Physics2D.Raycast(grabPoint.position, this.transform.GetChild(0).transform.right, rayDistance);
+        if (pMove == null)
+            pMove = this.transform.GetComponent<PlayerMove>();
+        //Rayを飛ばす   ＝＞[向きが常に右を向くためそれをどうにかする]InputSystemの入力からむきを決める
+        Debug.Log($"pMoveVecter{pMove.vecPMove}");
+        hit = Physics2D.Raycast(grabPoint.position, pMove.vecPMove, rayDistance);
 
-        Vector2 rayPoint = new Vector2(grabPoint.position.x,grabPoint.position.y);
+        //Vector2 rayPoint = new Vector2(grabPoint.position.x,grabPoint.position.y);
         // 重なっている Collider2D を取得
-        Collider2D[] hits = Physics2D.OverlapBoxAll(rayPoint, rayBox, 0);
-        Debug.Log($"hits{hits}");
+        //Collider2D[] hits = Physics2D.OverlapBoxAll(rayPoint, rayBox, 0);
+        //Debug.Log($"hits{hit.transform.gameObject}");
 
         //Debug.Log(this.transform.GetChild(0));
         //Rayはあくまで当たったもののみで最初からあるものは反応しない
@@ -146,6 +150,7 @@ public class ToHold : MonoBehaviour //わかりやすいい変数名に変えておきました( ^-
                     if (hold == true)
                     {
                         Debug.Log("Throw");
+                        Debug.Log($"hithi={hit.transform.gameObject}");
                         //掴む爆弾のBoxCollider2Dを有効にする
                         bombCollider.enabled = true;
                         //掴む爆弾のBombThrowクラスを取得

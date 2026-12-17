@@ -23,11 +23,14 @@ public class ToHold : MonoBehaviour //わかりやすいい変数名に変えておきました( ^-
     private bool thereissutamina = false;//スタミナが足りているか判定
     private GameObject bomb;//掴んでいる爆弾
     private InputAction Input;
+    PlayerMove pMove;
     RaycastHit2D hit;//Rayの当たり判定
     private Vector2 rayBox;
+    private Ray2D ray;
 
     private void Start()
     {
+        pMove = this.transform.GetComponent<PlayerMove>();
         rayBox = new Vector2(1f, 0.5f);
         Input = new InputAction(type: InputActionType.Button);
         Input.AddBinding("<Keyboard>/f");
@@ -43,10 +46,10 @@ public class ToHold : MonoBehaviour //わかりやすいい変数名に変えておきました( ^-
             grabPoint = this.transform.GetChild(0).transform.GetChild(0);
         }
         if (Input.WasPressedThisFrame())
-        {   
-            Debug.Log("D pressed this frame!");
+        {
+            Debug.Log("F pressed this frame!");
             Ray();
-            
+
         }
         //Debug.Log($"入ってる？{bomb}");
         //掴んでいい時
@@ -66,6 +69,9 @@ public class ToHold : MonoBehaviour //わかりやすいい変数名に変えておきました( ^-
             }
 
         }
+        Debug.DrawRay(grabPoint.position, this.transform.GetChild(0).transform.forward.normalized * rayDistance, UnityEngine.Color.red);
+
+        //Debug.Log($"hold::{hold}/bomb::{bomb}");
     }
     //Rayを飛ばして爆弾を掴む
     public void Ray()//InputAction.CallbackContext context
@@ -78,73 +84,87 @@ public class ToHold : MonoBehaviour //わかりやすいい変数名に変えておきました( ^-
         //Debug.Log($"player{this.transform.GetChild(0).transform.position}");
         //Debug.Log($"grab{grabPoint.position}");
         //Rayを飛ばす
-        //hit = Physics2D.Raycast(grabPoint.position, this.transform.GetChild(0).transform.right, rayDistance);
-        //Debug.DrawRay(grabPoint.position, this.transform.GetChild(0).transform.forward.normalized * rayDistance, UnityEngine.Color.red);
+        hit = Physics2D.Raycast(grabPoint.position, this.transform.GetChild(0).transform.right, rayDistance);
 
-        Debug.Log(this.transform.GetChild(0));
-        hit = Physics2D.BoxCast(grabPoint.position, rayBox, 0f, this.transform.GetChild(0).transform.right, rayDistance);
+        Vector2 rayPoint = new Vector2(grabPoint.position.x,grabPoint.position.y);
+        // 重なっている Collider2D を取得
+        Collider2D[] hits = Physics2D.OverlapBoxAll(rayPoint, rayBox, 0);
+        Debug.Log($"hits{hits}");
+
+        //Debug.Log(this.transform.GetChild(0));
+        //Rayはあくまで当たったもののみで最初からあるものは反応しない
+        //hit = Physics2D.BoxCast(grabPoint.position, rayBox, 0f, this.transform.GetChild(0).transform.right, rayDistance);
+        if(hit.transform != null)
+        Debug.Log($"hit.name={hit.transform.name}");
         if (hit.collider != null)
         {
-            //if (hit.collider != null && hit.collider.tag == "Color_Blue" || hit.collider != null && hit.collider.tag == "Color_Green" || hit.collider != null && hit.collider.tag == "Color_Red")
-            //Debug.Log($"~~{hit.transform.name}");
+            //if (hit.collider != null && hit.collider.tag == "Color_Blue" ||
+            //hit.collider != null && hit.collider.tag == "Color_Green" || hit.collider != null && hit.collider.tag == "Color_Red")
+            Debug.Log($"~===~");
             //Debug.Log($"???{hit.transform.parent.name}");
             //Rayが当たって当たったオブジェクトのタグが爆弾だった時
-            if (hit.collider != null && hit.transform.parent.transform.CompareTag("Enemy"))//&& (hit.collider.CompareTag("Color_Blue") || hit.collider.CompareTag("Color_Green") || hit.collider.CompareTag("Color_Red"))
-
-            {
-
-                //掴んでいない時
-                if (hold == false)
+            if (hit.transform.parent != null)
+                if (hit.collider != null && hit.transform.parent.transform.CompareTag("Enemy"))
+                //&& (hit.collider.CompareTag("Color_Blue") || hit.collider.CompareTag("Color_Green") || hit.collider.CompareTag("Color_Red"))
                 {
 
-                    thereissutamina = sliderExample.IsStaminaAvailable();
-                    if (thereissutamina == true)
+                    //掴んでいない時
+                    if (hold == false)
                     {
-                        Debug.Log("スタミナが足りるよん");
-                        //掴む爆弾を取得
-                        bomb = hit.collider.gameObject;
-                        bombCollider = bomb.GetComponent<CircleCollider2D>();
-                        //掴む爆弾のBoxCollider2Dを無効化
-                        bombCollider.enabled = false;
-                        //掴む爆弾のboomEnemyAIクラスを取得
-                        boomerAI = bomb.GetComponent<boomEnemyAI>();
-                        //掴んでいる状態にする
-                        hold = true;
-                        uIChange.ChangeImage1();
-                        playerRotation.Holdbombhandover(hold);//掴んでいるかPlayerRotationクラスに教える（掴んでる）
-                        boomerAI.Holdbombhandover(hold);//掴んでいるかboomEnemyAIクラスに教える（掴んでる）
-                        playerRotation.Holdbombnamehandover(bomb);//掴んでいる爆弾の名前をPlayerRotationクラスに渡す
-                        boomerAI.Holdbombnamehandover(bomb);//掴んでいる爆弾の名前をboomEnemyAIクラスに渡す
 
-                    }
-                    else
-                    {
-                        Debug.Log("スタミナが足りないよん");
-                        //スタミナが足りない時の処理（必要に応じて追加）
+                        thereissutamina = sliderExample.IsStaminaAvailable();
+                        if (thereissutamina == true)
+                        {
+                            Debug.Log("スタミナが足りるよん");
+                            //掴む爆弾を取得
+                            bomb = hit.collider.gameObject;
+                            bombCollider = bomb.GetComponent<CircleCollider2D>();
+                            //掴む爆弾のBoxCollider2Dを無効化
+                            bombCollider.enabled = false;
+                            //掴む爆弾のboomEnemyAIクラスを取得
+                            boomerAI = bomb.GetComponent<boomEnemyAI>();
+                            //掴んでいる状態にする
+                            hold = true;
+                            uIChange.ChangeImage1();
+                            playerRotation.Holdbombhandover(hold);//掴んでいるかPlayerRotationクラスに教える（掴んでる）
+                            boomerAI.Holdbombhandover(hold);//掴んでいるかboomEnemyAIクラスに教える（掴んでる）
+                            playerRotation.Holdbombnamehandover(bomb);//掴んでいる爆弾の名前をPlayerRotationクラスに渡す
+                            boomerAI.Holdbombnamehandover(bomb);//掴んでいる爆弾の名前をboomEnemyAIクラスに渡す
+
+                        }
+                        else
+                        {
+                            Debug.Log("スタミナが足りないよん");
+                            //スタミナが足りない時の処理（必要に応じて追加）
+                        }
                     }
                 }
-            }
-            else
-            {
-                //掴んでいる時
-                if (hold == true)
+                else
                 {
-                    //掴む爆弾のBoxCollider2Dを有効にする
-                    bombCollider.enabled = true;
-                    //掴む爆弾のBombThrowクラスを取得
-                    bombT = bomb.GetComponent<BombThrow>();
-                    Debug.Log("掴んでいる爆弾を投げるよん");
-                    //掴んでいる爆弾を投げる
-                    bombT.Throw();
-                    //掴んでいる状態を解除
-                    hold = false;
-                    playerRotation.Holdbombhandover(hold);//掴んでいるかPlayerRotationクラスに教える（掴んでない）
-                    boomerAI.Holdbombhandover(hold);//掴んでいるかboomEnemyAIクラスに教える（掴んでない）
-                    uIChange.ChangeImage2();
+                    Debug.Log("=--==-");
+                    //掴んでいる時
+                    if (hold == true)
+                    {
+                        Debug.Log("Throw");
+                        //掴む爆弾のBoxCollider2Dを有効にする
+                        bombCollider.enabled = true;
+                        //掴む爆弾のBombThrowクラスを取得
+                        bombT = bomb.GetComponent<BombThrow>();
+                        Debug.Log("掴んでいる爆弾を投げるよん");
+                        //掴んでいる爆弾を投げる
+                        bombT.Throw();
+                        //掴んでいる状態を解除
+                        hold = false;
+                        playerRotation.Holdbombhandover(hold);//掴んでいるかPlayerRotationクラスに教える（掴んでない）
+                        boomerAI.Holdbombhandover(hold);//掴んでいるかboomEnemyAIクラスに教える（掴んでない）
+                        uIChange.ChangeImage2();
+                    }
                 }
-            }
+
             //}
         }
+
+
     }
     //爆弾が自爆したとき
     public void SelfDestruct()
@@ -161,8 +181,8 @@ public class ToHold : MonoBehaviour //わかりやすいい変数名に変えておきました( ^-
         //    }
         //}
         if (bomb == null) SearchBomb();
-        Debug.Log(bomb);                                                //スポーンした奴がbombとEnemyAIが入っていない=>入らないと敵が死なない＆飛んでいかない
-        Debug.Log($"AI{boomerAI}");
+        //Debug.Log(bomb);                                                //スポーンした奴がbombとEnemyAIが入っていない=>入らないと敵が死なない＆飛んでいかない
+        //Debug.Log($"AI{boomerAI}");
         if (boomerAI == null) boomerAI = bomb.gameObject.GetComponent<boomEnemyAI>();      //スポーンした奴がnukkエラーを吐く位置
         //掴んでいる状態を解除
         hold = false;
@@ -177,6 +197,14 @@ public class ToHold : MonoBehaviour //わかりやすいい変数名に変えておきました( ^-
     {
         //掴んでいる爆弾の位置を掴む位置に合わせる
         bomb.transform.position = grabPoint.position;
+        //float playerX = this.transform.GetChild(0).transform.position.x;
+        //float playerY = this.transform.GetChild(0).transform.position.y;
+        //Debug.Log($"{pMove.inputX}/{pMove.inputY}");
+        //if (pMove.inputX != 0 || pMove.inputY != 0)
+        //    bomb.transform.position = new Vector3(pMove.inputX + playerX, pMove.inputY + playerY, this.transform.position.z);
+        //else if (pMove.inputX == 0 && pMove.inputY == 0)
+        //    bomb.transform.position = new Vector3(playerX, playerY, this.transform.position.z);
+
     }
     /// <summary>
     /// つかんでいる爆弾を探す
@@ -205,25 +233,26 @@ public class ToHold : MonoBehaviour //わかりやすいい変数名に変えておきました( ^-
 
     private void OnDrawGizmos()
     {
-        Vector2 direction = this.transform.GetChild(0).transform.right;
-        Vector2 size = new Vector2(0.5f, 0.2f);
 
-        Vector2 start = grabPoint.position;
-        Vector2 end = start + direction * rayDistance;
+        //Vector2 direction = this.transform.GetChild(0).transform.right;
+        //Vector2 size = new Vector2(0.5f, 0.2f);
 
-        Gizmos.color = UnityEngine.Color.red;
+        //Vector2 start = grabPoint.position;
+        //Vector2 end = start + direction * rayDistance;
 
-        // 開始位置
-        Gizmos.DrawWireCube(start, size);
+        //Gizmos.color = UnityEngine.Color.red;
 
-        // 終了位置
-        Gizmos.DrawWireCube(end, size);
+        //// 開始位置
+        //Gizmos.DrawWireCube(start, size);
 
-        // 上下のライン
-        Vector2 offset = Vector2.Perpendicular(direction) * size.y / 2f;
+        //// 終了位置
+        //Gizmos.DrawWireCube(end, size);
 
-        Gizmos.DrawLine(start + offset, end + offset);
-        Gizmos.DrawLine(start - offset, end - offset);
+        //// 上下のライン
+        //Vector2 offset = Vector2.Perpendicular(direction) * size.y / 2f;
+
+        //Gizmos.DrawLine(start + offset, end + offset);
+        //Gizmos.DrawLine(start - offset, end - offset);
     }
 
 }

@@ -390,7 +390,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 80b831d62da2faa45bad0bb600b533ec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Scene
-  _loadScene: Ryouga
+  _goalScene: 
+  chengrSceneAssets: {fileID: 102900000, guid: 9c5407580d9f84f458eef44d43bb06cb, type: 3}
 --- !u!4 &184020709
 Transform:
   m_ObjectHideFlags: 0
@@ -1595,7 +1596,7 @@ SpriteRenderer:
   m_Size: {x: 0.93333334, y: 1.2333333}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
 --- !u!4 &1967909692
 Transform:

@@ -12,7 +12,7 @@ public class BombThrow : MonoBehaviour
     private bool moving = false;//爆弾が動いているか判定
     private float speed = 5f; // 移動速度
     private float moveX = 0;//移動方向X
-    private float moveY = 0;//移動方向Y
+    private float moveY = -10;//移動方向Y
     //private int direction = 0;//プレイヤーの向き
     boomEnemyAI BomAI;
 
@@ -38,9 +38,9 @@ public class BombThrow : MonoBehaviour
     }
     void Update()
     {
+        //Debug.Log($"moving/{moving}");
         BomAI = this.gameObject.GetComponent<boomEnemyAI>();
-        //Debug.Log($"X{pMove.inputX}/:/{moveX}");
-        //Debug.Log($"{pMove.inputY}/:/{moveY}");        
+       
         if (pMove.inputX != 0 || pMove.inputY != 0)
         {
             //プレイヤーと投げる位置の差から飛んでいく向きを測定
@@ -48,11 +48,13 @@ public class BombThrow : MonoBehaviour
             //moveY = throwRotat.y * 10;
             moveX = pMove.inputX * 10;
             moveY = pMove.inputY * 10;
+            //Debug.Log($"X{pMove.inputX}/:/{moveX}");
+            //Debug.Log($"{pMove.inputY}/:/{moveY}");
         }
         //爆弾が動いていい時
         if (moving == true)
         {
-            
+            Debug.Log($"{moveX}={pMove.inputX * 10} / {moveY}={pMove.inputY * 10}");
             //爆弾を動かす
             this.transform.position += new Vector3(moveX, moveY, 0) * speed * Time.deltaTime;
         }
@@ -63,7 +65,7 @@ public class BombThrow : MonoBehaviour
         //爆弾が動くことを許可する
         moving = true;
 
-
+        
 
         /*
         //プレイヤーの向きをplayerRに聞く

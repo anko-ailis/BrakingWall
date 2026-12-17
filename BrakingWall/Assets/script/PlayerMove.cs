@@ -100,8 +100,12 @@ public class PlayerMove : MonoBehaviour
     {
         //ˆÚ“®“ü—Í‚ðŽæ“¾
         moveInput = context.ReadValue<Vector2>();
+        if(moveInput.x != 0 || moveInput.y != 0)
+        {
         inputX = moveInput.x;
         inputY = moveInput.y;
+        }
+
         vecPMove = moveInput;
         //Debug.Log($"moveCall");
     }

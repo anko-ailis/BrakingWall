@@ -2,6 +2,7 @@
 using NUnit;
 using System;
 using System.Drawing;
+using Unity.Mathematics;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -71,7 +72,16 @@ public class ToHold : MonoBehaviour //わかりやすいい変数名に変えておきました( ^-
 
         }
         Debug.DrawRay(grabPoint.position, this.transform.GetChild(0).transform.forward.normalized * rayDistance, UnityEngine.Color.red);
-
+        Vector3 forward = transform.TransformDirection(Vector3.forward) * 10f;
+        Debug.DrawRay(transform.position, forward, UnityEngine.Color.green);
+        if (hold)
+        {
+            rayDistance = math.INFINITY;
+        }
+        else
+        {
+            rayDistance = 0.5f;
+        }
         //Debug.Log($"hold::{hold}/bomb::{bomb}");
     }
     //Rayを飛ばして爆弾を掴む
@@ -87,8 +97,8 @@ public class ToHold : MonoBehaviour //わかりやすいい変数名に変えておきました( ^-
         if (pMove == null)
             pMove = this.transform.GetComponent<PlayerMove>();
         //Rayを飛ばす   ＝＞[向きが常に右を向くためそれをどうにかする]InputSystemの入力からむきを決める
-        Debug.Log($"pMoveVecter{pMove.vecPMove}");
-        hit = Physics2D.Raycast(grabPoint.position, pMove.vecPMove, rayDistance);
+        Debug.Log($"pMoveVecter{pMove.inputX}:{pMove.inputY}");
+        hit = Physics2D.Raycast(grabPoint.position,new Vector2(pMove.inputX ,pMove.inputY) , rayDistance);//pMove.vecPMove
 
         //Vector2 rayPoint = new Vector2(grabPoint.position.x,grabPoint.position.y);
         // 重なっている Collider2D を取得
@@ -99,16 +109,18 @@ public class ToHold : MonoBehaviour //わかりやすいい変数名に変えておきました( ^-
         //Rayはあくまで当たったもののみで最初からあるものは反応しない
         //hit = Physics2D.BoxCast(grabPoint.position, rayBox, 0f, this.transform.GetChild(0).transform.right, rayDistance);
         if(hit.transform != null)
-        Debug.Log($"hit.name={hit.transform.name}");
+        Debug.Log($"hit.name={hit.transform.name}/{hit.collider}");
         if (hit.collider != null)
         {
             //if (hit.collider != null && hit.collider.tag == "Color_Blue" ||
             //hit.collider != null && hit.collider.tag == "Color_Green" || hit.collider != null && hit.collider.tag == "Color_Red")
             Debug.Log($"~===~");
             //Debug.Log($"???{hit.transform.parent.name}");
-            //Rayが当たって当たったオブジェクトのタグが爆弾だった時
+            //Rayが当たって当たったオブジェクトのタグが爆弾だった時 <親オブジェクトがいない場合の処理が必要>
             if (hit.transform.parent != null)
                 if (hit.collider != null && hit.transform.parent.transform.CompareTag("Enemy"))
+                //if (hit.collider != null && (hit.transform.parent.transform.CompareTag("Color_Red") ||
+                //    hit.transform.parent.transform.CompareTag("Color_Green")  || hit.transform.parent.transform.CompareTag("Color_Blue")))
                 //&& (hit.collider.CompareTag("Color_Blue") || hit.collider.CompareTag("Color_Green") || hit.collider.CompareTag("Color_Red"))
                 {
 

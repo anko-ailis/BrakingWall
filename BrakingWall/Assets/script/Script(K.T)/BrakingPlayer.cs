@@ -80,6 +80,9 @@ public class BrakingPlayer : MonoBehaviour
             PHmaneger.playerHelseCounter--;
             //Debug.Log(helseCounter);
             LifeCounterManegre();
+            Debug.Log("Bef" + collision.enabled);
+            collision.enabled = false;
+            Debug.Log("Aft" + collision.enabled);
         }
         //チェックポイントに触れたら座標を保存する
         if (collision.gameObject.CompareTag("CheckPoint"))

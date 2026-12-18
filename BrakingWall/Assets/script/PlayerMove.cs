@@ -77,14 +77,14 @@ public class PlayerMove : MonoBehaviour
     {
         if (rb == null) 
         {   
-            Debug.Log("rb = null");
+            
             GameObject[] enemies = GameObject.FindGameObjectsWithTag("Player"); //プレイヤーtag持ちを集める
             foreach (GameObject player in enemies)      //集めたプレイヤーを探索する
             {
                 moveObject = player;
                 rb = moveObject.gameObject.GetComponent<Rigidbody2D>();
             }
-           
+            Debug.Log($"rb = {rb}");
         }
     }
 
@@ -100,10 +100,10 @@ public class PlayerMove : MonoBehaviour
     {
         //移動入力を取得
         moveInput = context.ReadValue<Vector2>();
-        if(moveInput.x != 0 || moveInput.y != 0)
+        if (moveInput.x != 0 || moveInput.y != 0)
         {
-        inputX = moveInput.x;
-        inputY = moveInput.y;
+            inputX = moveInput.x;
+            inputY = moveInput.y;
         }
 
         vecPMove = moveInput;

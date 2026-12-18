@@ -24,7 +24,7 @@ public class ToHold : MonoBehaviour //わかりやすいい変数名に変えておきました( ^-
     private bool thereissutamina = false;//スタミナが足りているか判定
     private GameObject bomb;//掴んでいる爆弾
     private InputAction Input;
-    PlayerMove pMove;
+    [SerializeField]PlayerMove pMove;
     RaycastHit2D hit;//Rayの当たり判定
     private Vector2 rayBox;
     private Ray2D ray;
@@ -40,18 +40,17 @@ public class ToHold : MonoBehaviour //わかりやすいい変数名に変えておきました( ^-
 
     void Update()
     {
+        //外部参照がnullになった際に再度入れるもの
         if (playerRotation == null)
             playerRotation = this.transform.GetChild(0).gameObject.GetComponent<PlayerRotation>();
-
         if (grabPoint == null)
-        {
             grabPoint = this.transform.GetChild(0).transform.GetChild(0);
-        }
+        if (pMove == null)
+            pMove = this.transform.GetComponent<PlayerMove>();
         if (Input.WasPressedThisFrame())
         {
             Debug.Log("F pressed this frame!");
             Ray();
-
         }
         //Debug.Log($"入ってる？{bomb}");
         //掴んでいい時
@@ -69,19 +68,14 @@ public class ToHold : MonoBehaviour //わかりやすいい変数名に変えておきました( ^-
                 hold = false;
                 uIChange.ChangeImage2();
             }
-
         }
         Debug.DrawRay(grabPoint.position, this.transform.GetChild(0).transform.forward.normalized * rayDistance, UnityEngine.Color.red);
         Vector3 forward = transform.TransformDirection(Vector3.forward) * 10f;
         Debug.DrawRay(transform.position, forward, UnityEngine.Color.green);
         if (hold)
-        {
             rayDistance = math.INFINITY;
-        }
         else
-        {
             rayDistance = 0.5f;
-        }
         //Debug.Log($"hold::{hold}/bomb::{bomb}");
     }
     //Rayを飛ばして爆弾を掴む
@@ -95,10 +89,17 @@ public class ToHold : MonoBehaviour //わかりやすいい変数名に変えておきました( ^-
         //Debug.Log($"player{this.transform.GetChild(0).transform.position}");
         //Debug.Log($"grab{grabPoint.position}");
         if (pMove == null)
+        {
             pMove = this.transform.GetComponent<PlayerMove>();
+        }
+        else
+        {
+            //Debug.Log($"pMoveVecter{pMove.inputX}:{pMove.inputY}");
+        }
+        //Debug.Log($"{grabPoint}/{pMove.transform.name}/{rayDistance}");
+        //Debug.Log($"{pMove.gameObject.name}");
         //Rayを飛ばす   ＝＞[向きが常に右を向くためそれをどうにかする]InputSystemの入力からむきを決める
-        Debug.Log($"pMoveVecter{pMove.inputX}:{pMove.inputY}");
-        hit = Physics2D.Raycast(grabPoint.position,new Vector2(pMove.inputX ,pMove.inputY) , rayDistance);//pMove.vecPMove
+        hit = Physics2D.Raycast(grabPoint.position,new Vector2(pMove.inputX ,pMove.inputY) , rayDistance);//playerがリスポーン時pMoveがnullになるためどうにかする
 
         //Vector2 rayPoint = new Vector2(grabPoint.position.x,grabPoint.position.y);
         // 重なっている Collider2D を取得
@@ -114,22 +115,28 @@ public class ToHold : MonoBehaviour //わかりやすいい変数名に変えておきました( ^-
         {
             //if (hit.collider != null && hit.collider.tag == "Color_Blue" ||
             //hit.collider != null && hit.collider.tag == "Color_Green" || hit.collider != null && hit.collider.tag == "Color_Red")
-            Debug.Log($"~===~");
+            Debug.Log($"~===~ {hit.transform.name}/|{hold}");
             //Debug.Log($"???{hit.transform.parent.name}");
             //Rayが当たって当たったオブジェクトのタグが爆弾だった時 <親オブジェクトがいない場合の処理が必要>
-            if (hit.transform.parent != null)
-                if (hit.collider != null && hit.transform.parent.transform.CompareTag("Enemy"))
-                //if (hit.collider != null && (hit.transform.parent.transform.CompareTag("Color_Red") ||
-                //    hit.transform.parent.transform.CompareTag("Color_Green")  || hit.transform.parent.transform.CompareTag("Color_Blue")))
-                //&& (hit.collider.CompareTag("Color_Blue") || hit.collider.CompareTag("Color_Green") || hit.collider.CompareTag("Color_Red"))
+
+            //&& hit.transform.parent.transform.CompareTag("Enemy")
+            //if (hit.collider != null && (hit.transform.parent.transform.CompareTag("Color_Red") ||
+            //    hit.transform.parent.transform.CompareTag("Color_Green")  || hit.transform.parent.transform.CompareTag("Color_Blue")))
+            //&& (hit.collider.CompareTag("Color_Blue") || hit.collider.CompareTag("Color_Green") || hit.collider.CompareTag("Color_Red"))
+            //if (hit.transform.parent != null) 
+            //DethWallに親がいないため投げれない =>掴んでいる爆弾がいるか調べる
+            if (hit.collider != null && bomb == null)
+
                 {
+                    Debug.Log($"123456{hold}");
 
                     //掴んでいない時
-                    if (hold == false)
+                    if (hold == false )
                     {
+                        Debug.Log($"******{hit.transform.name}");
 
                         thereissutamina = sliderExample.IsStaminaAvailable();
-                        if (thereissutamina == true)
+                        if (thereissutamina == true && (hit.transform.parent != null && hit.transform.parent.transform.CompareTag("Enemy")))
                         {
                             Debug.Log("スタミナが足りるよん");
                             //掴む爆弾を取得
@@ -157,7 +164,7 @@ public class ToHold : MonoBehaviour //わかりやすいい変数名に変えておきました( ^-
                 }
                 else
                 {
-                    Debug.Log("=--==-");
+                    Debug.Log($"=--==-{hold}{hit.transform.name}");
                     //掴んでいる時
                     if (hold == true)
                     {

@@ -30983,6 +30983,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Deathwall
       objectReference: {fileID: 0}
+    - target: {fileID: 3491069695010934377, guid: c673c376dcc10414eaee3db09adb4198, type: 3}
+      propertyPath: delayTime
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 6265512846622901846, guid: c673c376dcc10414eaee3db09adb4198, type: 3}
       propertyPath: m_LocalPosition.x
       value: -10

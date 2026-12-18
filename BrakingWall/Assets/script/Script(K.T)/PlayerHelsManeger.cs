@@ -15,7 +15,7 @@ public class PlayerHelsManeger : MonoBehaviour
     private float lifeCount = 3;
     public float playerHelseCounter { 
         get { return lifeCount; }
-        set { lifeCount = value; } }//getが受け取り、setが送り
+        set { lifeCount = value; } }//getが受け取り、setが送り BrakingPlayerト送受信している
     
     //public float helseCountreGetSet {  get;  set; }//getが贈る、setが受け取り
     void Start()
@@ -63,6 +63,6 @@ public class PlayerHelsManeger : MonoBehaviour
         {
             Destroy(this.transform.GetChild(0).gameObject);
         }
-        //Debug.Log(helseCounter);
+        //Debug.Log(lifeCount);
     }
 }

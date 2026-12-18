@@ -213,7 +213,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8026683411299900064}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6615c4cea94cfb14aa338b5085d1004d, type: 3}
   m_Name: 
@@ -221,8 +221,9 @@ MonoBehaviour:
   sliderExample: {fileID: 8464448937697985320, guid: ffcf8e8369d08c34092589dc5cba36fa, type: 3}
   uIChange: {fileID: 1310052557569049799, guid: ffcf8e8369d08c34092589dc5cba36fa, type: 3}
   playerRotation: {fileID: 5624796142723530746}
+  boomerAI: {fileID: 0}
   grabPoint: {fileID: 5959252378259859253}
-  rayPoint: {fileID: 0}
+  pMove: {fileID: 0}
 --- !u!114 &5624796142723530746
 MonoBehaviour:
   m_ObjectHideFlags: 0
